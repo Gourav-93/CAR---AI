@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHERIS // Futuristic 3D Hyper Showroom & Sales Analytics</title>
+  <meta name="description" content="Welcome to Aetheris. Experience the future of hypercar showroom technology, driven by cinematic 3D visual interaction and real-time sales telemetry.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Modern clean typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- LOADING SCREEN ANIMATION -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-container">
+      <div class="loader-ring"></div>
+      <div class="loader-logo">AETHERIS</div>
+      <div class="loader-progress-bar">
+        <div class="loader-progress-fill" id="loader-fill"></div>
+      </div>
+      <div class="loader-percentage" id="loader-percent">0%</div>
+      <div class="loader-status">INITIALIZING SYSTEM CORE...</div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS INDICATOR -->
+  <div id="scroll-indicator" class="scroll-indicator"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="custom-cursor-dot" id="cursor-dot"></div>
+  <div class="custom-cursor-outline" id="cursor-outline"></div>
+
+  <!-- MOUSE GLOW BACKGROUND LIGHT -->
+  <div class="mouse-glow-spotlight" id="mouse-glow"></div>
+
+  <!-- GLOBAL PARTICLES BACKGROUND -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <!-- ANIMATED SYSTEM NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 100 100" width="40" height="40">
+        <polygon points="50,15 85,35 85,65 50,85 15,65 15,35" fill="none" stroke="url(#logo-grad)" stroke-width="6" />
+        <polygon points="50,30 72,42 72,58 50,70 28,58 28,42" fill="none" stroke="url(#logo-accent-grad)" stroke-width="4" />
+        <circle cx="50" cy="50" r="8" fill="#00f0ff" />
+        <defs>
+          <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#bd00ff" />
+            <stop offset="100%" stop-color="#00f0ff" />
+          </linearGradient>
+          <linearGradient id="logo-accent-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7000ff" />
+            <stop offset="100%" stop-color="#ff007f" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="logo-text">AETHERIS</span>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#showroom" class="nav-link active" data-target="showroom-view">SHOWROOM</a>
+      <a href="#featured" class="nav-link" data-target="showroom-view">CARS</a>
+      <a href="#contact" class="nav-link" data-target="showroom-view">CONTACT</a>
+      <button class="dashboard-toggle-btn" id="db-switch-btn">
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9"></rect>
+          <rect x="14" y="3" width="7" height="5"></rect>
+          <rect x="14" y="12" width="7" height="9"></rect>
+          <rect x="3" y="16" width="7" height="5"></rect>
+        </svg>
+        <span>ADMIN DASHBOARD</span>
+      </button>
+    </nav>
+
+    <div class="nav-mobile-toggle" id="mobile-nav-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- APP VIEW CONTAINER -->
+  <main class="app-container" id="app-container">
+
+    <!-- ==============================================
+         1. CONSUMER SHOWROOM VIEW
+         ============================================== -->
+    <section id="showroom-view" class="view-panel active">
+      
+      <!-- HERO & 3D ROTATING SECTION -->
+      <section id="showroom" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content-wrapper">
+          <div class="hero-text-area">
+            <div class="cyber-badge">SYSTEM VERSION 4.8.2 // ACTIVE</div>
+            <h1 class="hero-title animate-txt">
+              THE FUTURE OF <span class="gradient-text">AUTOMOTIVE</span> VELOCITY
+            </h1>
+            <p class="hero-description animate-txt">
+              Aetheris merges precision hypercar craftsmanship with interactive cyberpunk telemetry. Experience a stunning tactile showroom driving visual excellence at 60 frames per second.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#featured" class="btn btn-primary ripple-trigger">
+                <span>EXPLORE FLEET</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <button class="btn btn-secondary ripple-trigger" id="quick-view-dashboard">
+                <span>LIVE ANALYTICS</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D ROTATING HERO SHOWCASE -->
+          <div class="hero-hologram-display">
+            <div class="holo-grid-plane"></div>
+            <div class="holo-glow-ring"></div>
+            <div class="holo-car-carousel" id="hero-car-slider">
+              <!-- Slider elements containing individual highlighted cars that autochange -->
+              <div class="holo-car-slide active" data-car="lambo">
+                <img src="assets/lambo.png" alt="Lamborghini Cyber" class="holo-car-img">
+                <div class="holo-car-specs">
+                  <span class="spec-name">LAMBORGHINI REVUELTO</span>
+                  <span class="spec-val">1015 HP // $608k</span>
+                </div>
+              </div>
+              <div class="holo-car-slide" data-car="ferrari">
+                <img src="assets/ferrari.png" alt="Ferrari SF90 Cyber" class="holo-car-img">
+                <div class="holo-car-specs">
+                  <span class="spec-name">FERRARI SF90 STRADALE</span>
+                  <span class="spec-val">1000 HP // $524k</span>
+                </div>
+              </div>
+              <div class="holo-car-slide" data-car="porsche">
+                <img src="assets/porsche.png" alt="Porsche Taycan Cyber" class="holo-car-img">
+                <div class="holo-car-specs">
+                  <span class="spec-name">PORSCHE TAYCAN TURBO S</span>
+                  <span class="spec-val">761 HP // $194.9k</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="holo-slider-controls">
+              <button class="slider-arrow prev" id="hero-slider-prev">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <div class="slider-dots" id="hero-slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <button class="slider-arrow next" id="hero-slider-next">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,80 L360,40 L720,80 L1080,20 L1440,60 L1440,100 L0,100 Z" fill="#030008"/>
+            <path d="M0,80 L360,40 L720,80 L1080,20 L1440,60" stroke="#00f0ff" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- FEATURED VEHICLES (3D TILT CARDS GRID) -->
+      <section id="featured" class="featured-section">
+        <div class="container">
+          <div class="section-header text-center scroll-reveal">
+            <div class="cyber-subtitle">// HYPERDRIVE FLEET</div>
+            <h2 class="section-title">THE SHOWROOM CODES</h2>
+            <div class="decor-line"></div>
+          </div>
+
+          <div class="cars-grid scroll-reveal">
+            <!-- 1. LAMBORGHINI CARD -->
+            <div class="car-card-container">
+              <div class="car-card" data-tilt>
+                <div class="card-glow-layer"></div>
+                <div class="card-inner">
+                  <div class="card-badge">HYBRID HYPERCAR</div>
+                  <div class="car-image-container">
+                    <img src="assets/lambo.png" alt="Lamborghini Revuelto" class="car-card-img">
+                  </div>
+                  <div class="car-info-body">
+                    <div class="car-title-row">
+                      <h3 class="car-name">Lamborghini Revuelto</h3>
+                      <div class="car-rating">
+                        <span class="star">★</span>
+                        <span class="rating-val">4.9</span>
+                      </div>
+                    </div>
+                    
+                    <div class="car-specs-grid">
+                      <div class="spec-item">
+                        <span class="spec-label">TOP SPEED</span>
+                        <span class="spec-data">350 KM/H</span>
+                      </div>
+                      <div class="spec-item">
+                        <span class="spec-label">PROPULSION</span>
+                        <span class="spec-data">Plug-in V12</span>
+                      </div>
+                    </div>
+
+                    <div class="car-footer-row">
+                      <div class="car-price">
+                        <span class="price-label">ACQUISITION VALUE</span>
+                        <span class="price-val">$608,000</span>
+                      </div>
+                      <button class="btn btn-card-buy ripple-trigger" data-car-name="Lamborghini Revuelto" data-car-price="$608,000">
+                        <span>ACQUIRE</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. FERRARI CARD -->
+            <div class="car-card-container">
+              <div class="car-card" data-tilt>
+                <div class="card-glow-layer"></div>
+                <div class="card-inner">
+                  <div class="card-badge">RACING SOUL</div>
+                  <div class="car-image-container">
+                    <img src="assets/ferrari.png" alt="Ferrari SF90 Stradale" class="car-card-img">
+                  </div>
+                  <div class="car-info-body">
+                    <div class="car-title-row">
+                      <h3 class="car-name">Ferrari SF90</h3>
+                      <div class="car-rating">
+                        <span class="star">★</span>
+                        <span class="rating-val">4.9</span>
+                      </div>
+                    </div>
+                    
+                    <div class="car-specs-grid">
+                      <div class="spec-item">
+                        <span class="spec-label">TOP SPEED</span>
+                        <span class="spec-data">340 KM/H</span>
+                      </div>
+                      <div class="spec-item">
+                        <span class="spec-label">PROPULSION</span>
+                        <span class="spec-data">V8 Hybrid</span>
+                      </div>
+                    </div>
+
+                    <div class="car-footer-row">
+                      <div class="car-price">
+                        <span class="price-label">ACQUISITION VALUE</span>
+                        <span class="price-val">$524,000</span>
+                      </div>
+                      <button class="btn btn-card-buy ripple-trigger" data-car-name="Ferrari SF90" data-car-price="$524,000">
+                        <span>ACQUIRE</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. PORSCHE CARD -->
+            <div class="car-card-container">
+              <div class="car-card" data-tilt>
+                <div class="card-glow-layer"></div>
+                <div class="card-inner">
+                  <div class="card-badge">ZERO EMISSION</div>
+                  <div class="car-image-container">
+                    <img src="assets/porsche.png" alt="Porsche Taycan Turbo S" class="car-card-img">
+                  </div>
+                  <div class="car-info-body">
+                    <div class="car-title-row">
+                      <h3 class="car-name">Porsche Taycan S</h3>
+                      <div class="car-rating">
+                        <span class="star">★</span>
+                        <span class="rating-val">4.9</span>
+                      </div>
+                    </div>
+                    
+                    <div class="car-specs-grid">
+                      <div class="spec-item">
+                        <span class="spec-label">TOP SPEED</span>
+                        <span class="spec-data">260 KM/H</span>
+                      </div>
+                      <div class="spec-item">
+                        <span class="spec-label">PROPULSION</span>
+                        <span class="spec-data">100% Electric</span>
+                      </div>
+                    </div>
+
+                    <div class="car-footer-row">
+                      <div class="car-price">
+                        <span class="price-label">ACQUISITION VALUE</span>
+                        <span class="price-val">$194,900</span>
+                      </div>
+                      <button class="btn btn-card-buy ripple-trigger" data-car-name="Porsche Taycan Turbo S" data-car-price="$194,900">
+                        <span>ACQUIRE</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. BMW CARD -->
+            <div class="car-card-container">
+              <div class="car-card" data-tilt>
+                <div class="card-glow-layer"></div>
+                <div class="card-inner">
+                  <div class="card-badge">HYBRID DESIGN</div>
+                  <div class="car-image-container">
+                    <img src="assets/bmw.png" alt="BMW i8 Cyber" class="car-card-img">
+                  </div>
+                  <div class="car-info-body">
+                    <div class="car-title-row">
+                      <h3 class="car-name">BMW i8 Cyber</h3>
+                      <div class="car-rating">
+                        <span class="star">★</span>
+                        <span class="rating-val">4.7</span>
+                      </div>
+                    </div>
+                    
+                    <div class="car-specs-grid">
+                      <div class="spec-item">
+                        <span class="spec-label">TOP SPEED</span>
+                        <span class="spec-data">250 KM/H</span>
+                      </div>
+                      <div class="spec-item">
+                        <span class="spec-label">PROPULSION</span>
+                        <span class="spec-data">Hybrid Sync</span>
+                      </div>
+                    </div>
+
+                    <div class="car-footer-row">
+                      <div class="car-price">
+                        <span class="price-label">ACQUISITION VALUE</span>
+                        <span class="price-val">$147,500</span>
+                      </div>
+                      <button class="btn btn-card-buy ripple-trigger" data-car-name="BMW i8 Cyber" data-car-price="$147,500">
+                        <span>ACQUIRE</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. AUDI CARD -->
+            <div class="car-card-container">
+              <div class="car-card" data-tilt>
+                <div class="card-glow-layer"></div>
+                <div class="card-inner">
+                  <div class="card-badge">MATRIX TECH</div>
+                  <div class="car-image-container">
+                    <img src="assets/audi.png" alt="Audi e-tron GT" class="car-card-img">
+                  </div>
+                  <div class="car-info-body">
+                    <div class="car-title-row">
+                      <h3 class="car-name">Audi e-tron GT</h3>
+                      <div class="car-rating">
+                        <span class="star">★</span>
+                        <span class="rating-val">4.8</span>
+                      </div>
+                    </div>
+                    
+                    <div class="car-specs-grid">
+                      <div class="spec-item">
+                        <span class="spec-label">TOP SPEED</span>
+                        <span class="spec-data">245 KM/H</span>
+                      </div>
+                      <div class="spec-item">
+                        <span class="spec-label">PROPULSION</span>
+                        <span class="spec-data">100% Electric</span>
+                      </div>
+                    </div>
+
+                    <div class="car-footer-row">
+                      <div class="car-price">
+                        <span class="price-label">ACQUISITION VALUE</span>
+                        <span class="price-val">$104,900</span>
+                      </div>
+                      <button class="btn btn-card-buy ripple-trigger" data-car-name="Audi e-tron GT" data-car-price="$104,900">
+                        <span>ACQUIRE</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYSTEM CONTACT BLOCK -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="contact-wrapper glass-card scroll-reveal">
+            <div class="contact-header text-center">
+              <div class="cyber-subtitle">// SECURE PORTAL</div>
+              <h2 class="section-title">ACQUISITION TELEMETRY</h2>
+              <p class="contact-desc">Submit your digital credentials. Our encrypted secure server will register your request immediately.</p>
+              <div class="decor-line"></div>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name" class="form-label">IDENTITY / NAME</label>
+                  <input type="text" id="c-name" class="form-input" placeholder="e.g. VINCENZO BELLINI" required>
+                  <span class="input-glow-line"></span>
+                </div>
+                <div class="form-group">
+                  <label for="c-email" class="form-label">DIGITAL CORRESPONDENCE / EMAIL</label>
+                  <input type="email" id="c-email" class="form-input" placeholder="e.g. v.bellini@aetheris.io" required>
+                  <span class="input-glow-line"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="c-car" class="form-label">TARGET HYPERCAR MODEL</label>
+                <select id="c-car" class="form-input form-select" required>
+                  <option value="" disabled selected>SELECT A SECURED CHASSIS...</option>
+                  <option value="lambo">Lamborghini Revuelto ($608,000)</option>
+                  <option value="ferrari">Ferrari SF90 Stradale ($524,000)</option>
+                  <option value="porsche">Porsche Taycan Turbo S ($194,900)</option>
+                  <option value="bmw">BMW i8 Cyber ($147,500)</option>
+                  <option value="audi">Audi e-tron GT Matrix ($104,900)</option>
+                </select>
+                <span class="input-glow-line"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="c-msg" class="form-label">ENCRYPTED MESSAGE / BID DETAILS</label>
+                <textarea id="c-msg" class="form-input" rows="4" placeholder="Enter bid variables, chassis configuration, or digital delivery directives..." required></textarea>
+                <span class="input-glow-line"></span>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary btn-submit ripple-trigger">
+                  <span>TRANSMIT ENCRYPTED BID</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ==============================================
+         2. SYSTEM ADMIN DASHBOARD VIEW
+         ============================================== -->
+    <section id="dashboard-view" class="view-panel">
+      <div class="dashboard-layout">
+        
+        <!-- SIDEBAR DECK -->
+        <aside class="db-sidebar">
+          <div class="sidebar-brand">
+            <span class="cyan-glow-text">// ADMIN.CONSOLE</span>
+          </div>
+
+          <div class="sidebar-nav">
+            <a href="#db-overview" class="db-nav-link active" data-panel="overview">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              <span>TELEMETRY OVERVIEW</span>
+            </a>
+            <a href="#db-sales" class="db-nav-link" data-panel="sales">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span>SALES & FORECASTS</span>
+            </a>
+            <a href="#db-inventory" class="db-nav-link" data-panel="inventory">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <span>SHASSIS FLEET</span>
+            </a>
+            <a href="#db-security" class="db-nav-link" data-panel="security">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>SECURITY TUNNEL</span>
+            </a>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="sys-health">
+              <div class="pulse-indicator"></div>
+              <span>SYSTEM SECURED / 99.9%</span>
+            </div>
+            <button class="btn btn-exit-db" id="db-exit-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>EXIT CONSOLE</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- DASHBOARD WORKSPACE -->
+        <div class="db-workspace">
+          
+          <!-- TOP TELEMETRY WIDGETS -->
+          <div class="db-grid-row widgets-grid">
+            
+            <!-- WIDGET 1: TOTAL SALES -->
+            <div class="db-widget glass-card">
+              <div class="widget-head">
+                <span class="widget-title">GROSS REVENUE</span>
+                <span class="widget-icon cyan-text">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </span>
+              </div>
+              <div class="widget-body">
+                <div class="counter-wrap font-orbitron">
+                  $<span class="stat-counter" id="gross-revenue-counter" data-target="14840200">0</span>
+                </div>
+                <div class="widget-progress">
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-cyan" style="width: 82%;"></div>
+                  </div>
+                  <span class="progress-pct">+82% OF MONTHLY GOAL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 2: VEHICLES DELIVERED -->
+            <div class="db-widget glass-card">
+              <div class="widget-head">
+                <span class="widget-title">CHASSIS DELIVERED</span>
+                <span class="widget-icon purple-text">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                </span>
+              </div>
+              <div class="widget-body">
+                <div class="counter-wrap font-orbitron">
+                  <span class="stat-counter" id="chassis-counter" data-target="164">0</span>
+                </div>
+                <div class="widget-progress">
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-purple" style="width: 68%;"></div>
+                  </div>
+                  <span class="progress-pct">+68% FLEET UTILIZATION</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 3: ACTIVE ONLINE BIDDERS -->
+            <div class="db-widget glass-card">
+              <div class="widget-head">
+                <span class="widget-title">ACTIVE ONLINE BIDDERS</span>
+                <span class="widget-icon magenta-text">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+              </div>
+              <div class="widget-body">
+                <div class="counter-wrap font-orbitron">
+                  <span class="stat-counter" id="bidders-counter" data-target="1840">0</span>
+                </div>
+                <div class="widget-progress">
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-magenta animate-pulse-width" style="width: 91%;"></div>
+                  </div>
+                  <span class="progress-pct">91% PEAK STABILITY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 4: CONVERSION RATIO -->
+            <div class="db-widget glass-card">
+              <div class="widget-head">
+                <span class="widget-title">ACQUISITION RATE</span>
+                <span class="widget-icon glow-green-text">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                </span>
+              </div>
+              <div class="widget-body">
+                <div class="counter-wrap font-orbitron">
+                  <span class="stat-counter" id="rate-counter" data-target="4">0</span>.<span class="stat-counter" id="rate-decimal" data-target="8">0</span>%
+                </div>
+                <div class="widget-progress">
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-green" style="width: 48%;"></div>
+                  </div>
+                  <span class="progress-pct">+1.2% COMPARED TO YESTERDAY</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ANALYTICS SALES GRAPH & CONTROLS -->
+          <div class="db-grid-row graph-row">
+            
+            <div class="db-chart-panel glass-card scroll-reveal">
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h3 class="panel-subtitle">// ACQUISITION TRENDS</h3>
+                  <h2 class="panel-title">MONTHLY SALES ANALYTICS</h2>
+                </div>
+                
+                <!-- CONTROL PANEL WIDGETS -->
+                <div class="chart-controls">
+                  <span class="control-label">TELEMETRY PRESETS:</span>
+                  <button class="btn-preset active ripple-trigger" id="graph-preset-normal">NOMINAL</button>
+                  <button class="btn-preset high-btn ripple-trigger" id="graph-preset-high">HIGH VELOCITY</button>
+                  <button class="btn-preset low-btn ripple-trigger" id="graph-preset-low">LOW FREQUENCY</button>
+                </div>
+              </div>
+
+              <!-- SMOOTH LINE GRAPH CANVAS -->
+              <div class="canvas-wrapper">
+                <canvas id="sales-chart" class="sales-chart"></canvas>
+                <div id="chart-tooltip" class="chart-tooltip"></div>
+              </div>
+
+              <div class="chart-footer-metrics">
+                <div class="metric-item">
+                  <span class="m-dot dot-cyan"></span>
+                  <div class="m-info">
+                    <span class="m-val" id="chart-max-val">$2,450,000</span>
+                    <span class="m-label">PEAK VOLUME</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <span class="m-dot dot-purple"></span>
+                  <div class="m-info">
+                    <span class="m-val" id="chart-avg-val">$1,234,000</span>
+                    <span class="m-label">AVERAGE MONTHLY</span>
+                  </div>
+                </div>
+                <div class="metric-item">
+                  <span class="m-dot dot-magenta"></span>
+                  <div class="m-info">
+                    <span class="m-val" id="chart-min-val">$620,000</span>
+                    <span class="m-label">BASE MARGIN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SYSTEM TRANSACTION LOG & CHASSIS STATUS -->
+          <div class="db-grid-row tables-row scroll-reveal">
+            
+            <!-- TRANSACTION TICKER -->
+            <div class="db-table-panel glass-card">
+              <div class="panel-header">
+                <h3 class="panel-title">ENCRYPTED TRANSACTION TUNNEL</h3>
+                <span class="badge badge-active">LIVE STREAMING</span>
+              </div>
+              <div class="transaction-list" id="dashboard-transaction-list">
+                <!-- Transactions will dynamically stream in from JS -->
+                <div class="transaction-item">
+                  <div class="tx-chassis font-orbitron">REVUELTO-82</div>
+                  <div class="tx-details">
+                    <span class="tx-buyer">K. ARASAKA (TOKYO)</span>
+                    <span class="tx-date">JUST NOW</span>
+                  </div>
+                  <div class="tx-status status-success">SECURED</div>
+                  <div class="tx-val">$608,000</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="tx-chassis font-orbitron">TAYCAN-09</div>
+                  <div class="tx-details">
+                    <span class="tx-buyer">E. RASMUSSEN (OSLO)</span>
+                    <span class="tx-date">4 MIN AGO</span>
+                  </div>
+                  <div class="tx-status status-success">DELIVERED</div>
+                  <div class="tx-val">$194,900</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="tx-chassis font-orbitron">SF90-44</div>
+                  <div class="tx-details">
+                    <span class="tx-buyer">A. AL-SABAH (DUBAI)</span>
+                    <span class="tx-date">12 MIN AGO</span>
+                  </div>
+                  <div class="tx-status status-success">SECURED</div>
+                  <div class="tx-val">$524,000</div>
+                </div>
+                <div class="transaction-item">
+                  <div class="tx-chassis font-orbitron">E-TRON-67</div>
+                  <div class="tx-details">
+                    <span class="tx-buyer">M. SCHMIDT (MUNICH)</span>
+                    <span class="tx-date">1 HOUR AGO</span>
+                  </div>
+                  <div class="tx-status status-success">DELIVERED</div>
+                  <div class="tx-val">$104,900</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHASSIS INVENTORY WIDGET -->
+            <div class="db-table-panel glass-card">
+              <div class="panel-header">
+                <h3 class="panel-title">SYSTEM SHOWROOM CORE</h3>
+              </div>
+              <div class="showroom-fleet-status">
+                <div class="fleet-item">
+                  <div class="fl-header">
+                    <span class="fl-name">LAMBORGHINI REVUELTO</span>
+                    <span class="fl-pct">8 / 12 ALLOCATED</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-cyan" style="width: 66%;"></div>
+                  </div>
+                </div>
+                <div class="fleet-item">
+                  <div class="fl-header">
+                    <span class="fl-name">FERRARI SF90 STRADALE</span>
+                    <span class="fl-pct">4 / 6 ALLOCATED</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-purple" style="width: 66%;"></div>
+                  </div>
+                </div>
+                <div class="fleet-item">
+                  <div class="fl-header">
+                    <span class="fl-name">PORSCHE TAYCAN S</span>
+                    <span class="fl-pct">14 / 15 ALLOCATED</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-magenta" style="width: 93%;"></div>
+                  </div>
+                </div>
+                <div class="fleet-item">
+                  <div class="fl-header">
+                    <span class="fl-name">BMW I8 CYBER</span>
+                    <span class="fl-pct">11 / 20 ALLOCATED</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-fill fill-green" style="width: 55%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FAKE LIVE SALES NOTIFICATION TOAST WRAPPER -->
+  <div class="notification-toast-container" id="toast-container"></div>
+
+  <!-- FUTURISTIC GLOWING FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 100 100" width="30" height="30">
+            <polygon points="50,15 85,35 85,65 50,85 15,65 15,35" fill="none" stroke="url(#footer-grad)" stroke-width="6" />
+            <defs>
+              <linearGradient id="footer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#bd00ff" />
+                <stop offset="100%" stop-color="#00f0ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">AETHERIS</span>
+        </div>
+        <p class="brand-desc">
+          Automotive engineering meets spatial quantum computing. The virtual hypercar marketplace designed for high-net-worth digital sovereign agents.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="col-title">SYSTEM INDEX</h4>
+        <ul class="col-links">
+          <li><a href="#showroom">Virtual Showroom</a></li>
+          <li><a href="#featured">Hypercar Fleet</a></li>
+          <li><a href="#db-overview" id="footer-db-link">Telemetry Admin</a></li>
+          <li><a href="#contact">Bid Correspondence</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="col-title">SECURITY ASSURANCE</h4>
+        <ul class="col-links">
+          <li><a href="#">Quantum Encrypted Transactions</a></li>
+          <li><a href="#">Zero-Knowledge Delivery</a></li>
+          <li><a href="#">Decentralized Ledger Ledger</a></li>
+          <li><a href="#">Security Protocol Standard</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2026 AETHERIS CRYPTOGRAPHICS LTD. // ALL GRID RIGHTS RESERVED.</p>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span class="status-txt">GRID TELEMETRY NODE: SECURE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
